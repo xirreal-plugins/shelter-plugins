@@ -152,24 +152,24 @@ shelter.plugin.scoped.ui.injectCss(`.uIWjSa_section {
 }
 `);
 var index_jsx_default = {
-	"tooltipTarget": "uIWjSa_tooltipTarget",
-	"scrollDemo": "uIWjSa_scrollDemo",
-	"warning": "uIWjSa_warning",
-	"subsection": "uIWjSa_subsection",
-	"sectionTitle": "uIWjSa_sectionTitle",
-	"crashButton": "uIWjSa_crashButton",
-	"col": "uIWjSa_col",
-	"textareaContainer": "uIWjSa_textareaContainer",
-	"demo": "uIWjSa_demo",
-	"sliderContainer": "uIWjSa_sliderContainer",
-	"grid": "uIWjSa_grid",
-	"tooltipDemo": "uIWjSa_tooltipDemo",
-	"iconItem": "uIWjSa_iconItem",
 	"iconLabel": "uIWjSa_iconLabel",
-	"inputContainer": "uIWjSa_inputContainer",
+	"tooltipTarget": "uIWjSa_tooltipTarget",
 	"iconGrid": "uIWjSa_iconGrid",
 	"section": "uIWjSa_section",
-	"row": "uIWjSa_row"
+	"scrollDemo": "uIWjSa_scrollDemo",
+	"subsection": "uIWjSa_subsection",
+	"demo": "uIWjSa_demo",
+	"sliderContainer": "uIWjSa_sliderContainer",
+	"inputContainer": "uIWjSa_inputContainer",
+	"grid": "uIWjSa_grid",
+	"sectionTitle": "uIWjSa_sectionTitle",
+	"col": "uIWjSa_col",
+	"tooltipDemo": "uIWjSa_tooltipDemo",
+	"iconItem": "uIWjSa_iconItem",
+	"warning": "uIWjSa_warning",
+	"crashButton": "uIWjSa_crashButton",
+	"row": "uIWjSa_row",
+	"textareaContainer": "uIWjSa_textareaContainer"
 };
 
 //#endregion

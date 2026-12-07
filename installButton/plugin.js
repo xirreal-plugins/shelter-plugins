@@ -159,21 +159,21 @@ shelter.plugin.scoped.ui.injectCss(`.eeurUa_card {
 }
 `);
 var index_jsx_default = {
+	"copyLink": "eeurUa_copyLink",
+	"header": "eeurUa_header",
+	"title": "eeurUa_title",
+	"card": "eeurUa_card",
+	"alignRight": "eeurUa_alignRight",
+	"icon": "eeurUa_icon",
+	"author": "eeurUa_author",
+	"warningBox": "eeurUa_warningBox",
+	"content": "eeurUa_content",
+	"modalContent": "eeurUa_modalContent",
+	"divider": "eeurUa_divider",
 	"warningText": "eeurUa_warningText",
 	"warningIcon": "eeurUa_warningIcon",
-	"divider": "eeurUa_divider",
-	"description": "eeurUa_description",
-	"card": "eeurUa_card",
-	"icon": "eeurUa_icon",
-	"modalContent": "eeurUa_modalContent",
-	"alignRight": "eeurUa_alignRight",
-	"copyLink": "eeurUa_copyLink",
-	"author": "eeurUa_author",
-	"title": "eeurUa_title",
-	"header": "eeurUa_header",
-	"warningBox": "eeurUa_warningBox",
 	"copied": "eeurUa_copied",
-	"content": "eeurUa_content"
+	"description": "eeurUa_description"
 };
 
 //#endregion

@@ -352,29 +352,29 @@ shelter.plugin.scoped.ui.injectCss(`._6PhcGW_spaced {
 }
 `);
 var style_default = {
-	"soundName": "_6PhcGW_soundName",
 	"iconButton": "_6PhcGW_iconButton",
-	"playing": "_6PhcGW_playing",
-	"spaced": "_6PhcGW_spaced",
-	"selected": "_6PhcGW_selected",
-	"cardSection": "_6PhcGW_cardSection",
+	"soundName": "_6PhcGW_soundName",
+	"flexSpaceBetween": "_6PhcGW_flexSpaceBetween",
+	"tallerModal": "_6PhcGW_tallerModal",
 	"emoji": "_6PhcGW_emoji",
+	"inline": "_6PhcGW_inline",
+	"cardInfo": "_6PhcGW_cardInfo",
+	"keybindButton": "_6PhcGW_keybindButton",
+	"capturing": "_6PhcGW_capturing",
+	"card": "_6PhcGW_card",
+	"cardSection": "_6PhcGW_cardSection",
+	"label": "_6PhcGW_label",
+	"spaced": "_6PhcGW_spaced",
+	"playing": "_6PhcGW_playing",
+	"sound": "_6PhcGW_sound",
+	"selected": "_6PhcGW_selected",
+	"pulse": "_6PhcGW_pulse",
 	"cardActions": "_6PhcGW_cardActions",
+	"emptyState": "_6PhcGW_emptyState",
 	"preview": "_6PhcGW_preview",
 	"soundItem": "_6PhcGW_soundItem",
-	"cardInfo": "_6PhcGW_cardInfo",
-	"sound": "_6PhcGW_sound",
-	"keybindButton": "_6PhcGW_keybindButton",
-	"tallerModal": "_6PhcGW_tallerModal",
-	"card": "_6PhcGW_card",
 	"soundPicker": "_6PhcGW_soundPicker",
-	"capturing": "_6PhcGW_capturing",
-	"flexSpaceBetween": "_6PhcGW_flexSpaceBetween",
-	"inline": "_6PhcGW_inline",
-	"emptyState": "_6PhcGW_emptyState",
-	"label": "_6PhcGW_label",
-	"marginTop": "_6PhcGW_marginTop",
-	"pulse": "_6PhcGW_pulse"
+	"marginTop": "_6PhcGW_marginTop"
 };
 
 //#endregion

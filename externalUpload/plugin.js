@@ -488,52 +488,52 @@ shelter.plugin.scoped.ui.injectCss(`.-bMcgq_uploadModal {
 }
 `);
 var modal_jsx_default = {
-	"headerProgress": "-bMcgq_headerProgress",
-	"spinner": "-bMcgq_spinner",
-	"footer": "-bMcgq_footer",
-	"replacedButton": "-bMcgq_replacedButton",
-	"uploading": "-bMcgq_uploading",
-	"headerProgressText": "-bMcgq_headerProgressText",
-	"dashboardButton": "-bMcgq_dashboardButton",
-	"uploadsList": "-bMcgq_uploadsList",
-	"uploadProgressBarContainer": "-bMcgq_uploadProgressBarContainer",
-	"uploadProgressBar": "-bMcgq_uploadProgressBar",
-	"pendingSectionHeader": "-bMcgq_pendingSectionHeader",
-	"uploadProgressSize": "-bMcgq_uploadProgressSize",
-	"fileMeta": "-bMcgq_fileMeta",
-	"uploadProgressStatus": "-bMcgq_uploadProgressStatus",
-	"previewItem": "-bMcgq_previewItem",
-	"previewItemInfo": "-bMcgq_previewItemInfo",
-	"previewArea": "-bMcgq_previewArea",
-	"disabled": "-bMcgq_disabled",
+	"uploadModal": "-bMcgq_uploadModal",
 	"sortButtonActive": "-bMcgq_sortButtonActive",
-	"statsBar": "-bMcgq_statsBar",
-	"emptyState": "-bMcgq_emptyState",
-	"uploadProgressName": "-bMcgq_uploadProgressName",
-	"sortControls": "-bMcgq_sortControls",
-	"uploadsSectionHeader": "-bMcgq_uploadsSectionHeader",
-	"dashboardControls": "-bMcgq_dashboardControls",
-	"dashboardItem": "-bMcgq_dashboardItem",
-	"uploadArea": "-bMcgq_uploadArea",
+	"spinner": "-bMcgq_spinner",
 	"dragOver": "-bMcgq_dragOver",
+	"uploadProgressBarContainer": "-bMcgq_uploadProgressBarContainer",
+	"thumbnailContainer": "-bMcgq_thumbnailContainer",
+	"uploadProgressSize": "-bMcgq_uploadProgressSize",
+	"replacedButton": "-bMcgq_replacedButton",
+	"statsBar": "-bMcgq_statsBar",
+	"dashboardControls": "-bMcgq_dashboardControls",
 	"uploadsSection": "-bMcgq_uploadsSection",
-	"deleting": "-bMcgq_deleting",
+	"uploadArea": "-bMcgq_uploadArea",
+	"dashboardButton": "-bMcgq_dashboardButton",
+	"pendingSection": "-bMcgq_pendingSection",
+	"removeButton": "-bMcgq_removeButton",
+	"previewItem": "-bMcgq_previewItem",
+	"deletingOverlay": "-bMcgq_deletingOverlay",
+	"uploadsSectionHeader": "-bMcgq_uploadsSectionHeader",
+	"previewImage": "-bMcgq_previewImage",
+	"sortControls": "-bMcgq_sortControls",
+	"uploadProgressItem": "-bMcgq_uploadProgressItem",
+	"fileName": "-bMcgq_fileName",
+	"headerProgress": "-bMcgq_headerProgress",
+	"thumbnailLoading": "-bMcgq_thumbnailLoading",
+	"uploadAreaContent": "-bMcgq_uploadAreaContent",
 	"headerContent": "-bMcgq_headerContent",
 	"sortButton": "-bMcgq_sortButton",
-	"loadingContainer": "-bMcgq_loadingContainer",
-	"uploadAreaContent": "-bMcgq_uploadAreaContent",
-	"deletingOverlay": "-bMcgq_deletingOverlay",
-	"thumbnailContainer": "-bMcgq_thumbnailContainer",
-	"uploadModal": "-bMcgq_uploadModal",
-	"uploadProgressInfo": "-bMcgq_uploadProgressInfo",
-	"pendingSection": "-bMcgq_pendingSection",
-	"previewImage": "-bMcgq_previewImage",
+	"spin": "-bMcgq_spin",
+	"uploadProgressStatus": "-bMcgq_uploadProgressStatus",
+	"deleting": "-bMcgq_deleting",
 	"previewIcon": "-bMcgq_previewIcon",
-	"fileName": "-bMcgq_fileName",
-	"uploadProgressItem": "-bMcgq_uploadProgressItem",
-	"removeButton": "-bMcgq_removeButton",
-	"thumbnailLoading": "-bMcgq_thumbnailLoading",
-	"spin": "-bMcgq_spin"
+	"pendingSectionHeader": "-bMcgq_pendingSectionHeader",
+	"headerProgressText": "-bMcgq_headerProgressText",
+	"previewItemInfo": "-bMcgq_previewItemInfo",
+	"fileMeta": "-bMcgq_fileMeta",
+	"emptyState": "-bMcgq_emptyState",
+	"previewArea": "-bMcgq_previewArea",
+	"uploadsList": "-bMcgq_uploadsList",
+	"uploadProgressInfo": "-bMcgq_uploadProgressInfo",
+	"loadingContainer": "-bMcgq_loadingContainer",
+	"uploadProgressName": "-bMcgq_uploadProgressName",
+	"dashboardItem": "-bMcgq_dashboardItem",
+	"disabled": "-bMcgq_disabled",
+	"uploading": "-bMcgq_uploading",
+	"uploadProgressBar": "-bMcgq_uploadProgressBar",
+	"footer": "-bMcgq_footer"
 };
 
 //#endregion
@@ -31345,6 +31345,14 @@ const settings = () => {
 (0, import_web$1.delegateEvents)(["click"]);
 
 //#endregion
+//#region node_modules/.pnpm/@smithy+core@3.21.1/node_modules/@smithy/core/dist-es/submodules/event-streams/index.js
+var event_streams_exports = {};
+__export(event_streams_exports, { EventStreamSerde: () => EventStreamSerde });
+var init_event_streams = __esm({ "node_modules/.pnpm/@smithy+core@3.21.1/node_modules/@smithy/core/dist-es/submodules/event-streams/index.js"() {
+	init_EventStreamSerde();
+} });
+
+//#endregion
 //#region node_modules/.pnpm/@smithy+core@3.21.1/node_modules/@smithy/core/dist-es/submodules/event-streams/EventStreamSerde.js
 var EventStreamSerde;
 var init_EventStreamSerde = __esm({ "node_modules/.pnpm/@smithy+core@3.21.1/node_modules/@smithy/core/dist-es/submodules/event-streams/EventStreamSerde.js"() {
@@ -31539,14 +31547,6 @@ else if (payloadSchema.isStringSchema()) explicitPayloadContentType = "text/plai
 			};
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/.pnpm/@smithy+core@3.21.1/node_modules/@smithy/core/dist-es/submodules/event-streams/index.js
-var event_streams_exports = {};
-__export(event_streams_exports, { EventStreamSerde: () => EventStreamSerde });
-var init_event_streams = __esm({ "node_modules/.pnpm/@smithy+core@3.21.1/node_modules/@smithy/core/dist-es/submodules/event-streams/index.js"() {
-	init_EventStreamSerde();
 } });
 
 //#endregion

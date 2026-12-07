@@ -109,15 +109,15 @@ shelter.plugin.scoped.ui.injectCss(`.ccAoOa_hiddenChannel > div > div > svg > pa
 }
 `);
 var style_default = {
-	"bold": "ccAoOa_bold",
-	"topic": "ccAoOa_topic",
-	"topicModal": "ccAoOa_topicModal",
-	"divider": "ccAoOa_divider",
+	"channelTitle": "ccAoOa_channelTitle",
 	"topicWrapper": "ccAoOa_topicWrapper",
+	"topic": "ccAoOa_topic",
 	"hiddenChannel": "ccAoOa_hiddenChannel",
 	"mainBody": "ccAoOa_mainBody",
 	"headerBar": "ccAoOa_headerBar",
-	"channelTitle": "ccAoOa_channelTitle"
+	"topicModal": "ccAoOa_topicModal",
+	"divider": "ccAoOa_divider",
+	"bold": "ccAoOa_bold"
 };
 
 //#endregion

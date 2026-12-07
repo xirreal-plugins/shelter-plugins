@@ -301,6 +301,11 @@ async function tagFrames(config$1, frames, signal) {
 
 //#endregion
 //#region plugins/favoriteSearch/filter.js
+function matchFavoriteUrls(favorites, query) {
+	if (!query) return favorites;
+	const needle = query.toLowerCase().replace(/[-_ ]/g, "");
+	return favorites.filter((gif) => gif.url.toLowerCase().replace(/[-_]/g, "").includes(needle));
+}
 function filterFavorites(favorites, nativeMatches, query, tagsByUrl, onlyUntagged$1, aiMetadata = {}) {
 	if (!query && !onlyUntagged$1) return nativeMatches;
 	const native = new Set(nativeMatches);
@@ -719,34 +724,34 @@ shelter.plugin.scoped.ui.injectCss(`.AgMsVW_header {
 }
 `);
 var index_jsx_default = {
-	"tags": "AgMsVW_tags",
-	"importStatus": "AgMsVW_importStatus",
-	"error": "AgMsVW_error",
-	"preview": "AgMsVW_preview",
-	"buttonRow": "AgMsVW_buttonRow",
-	"failures": "AgMsVW_failures",
-	"header": "AgMsVW_header",
-	"field": "AgMsVW_field",
+	"filters": "AgMsVW_filters",
+	"settings": "AgMsVW_settings",
 	"collectionCount": "AgMsVW_collectionCount",
-	"connected": "AgMsVW_connected",
-	"hint": "AgMsVW_hint",
+	"tagging": "AgMsVW_tagging",
 	"result": "AgMsVW_result",
 	"tag": "AgMsVW_tag",
-	"jobStatus": "AgMsVW_jobStatus",
-	"connection": "AgMsVW_connection",
-	"tagging": "AgMsVW_tagging",
-	"section": "AgMsVW_section",
-	"authentication": "AgMsVW_authentication",
-	"phase": "AgMsVW_phase",
-	"endpointRow": "AgMsVW_endpointRow",
+	"field": "AgMsVW_field",
+	"preview": "AgMsVW_preview",
 	"resultText": "AgMsVW_resultText",
+	"error": "AgMsVW_error",
+	"endpointRow": "AgMsVW_endpointRow",
+	"connection": "AgMsVW_connection",
+	"header": "AgMsVW_header",
+	"progress": "AgMsVW_progress",
+	"resultBody": "AgMsVW_resultBody",
+	"tags": "AgMsVW_tags",
+	"setup": "AgMsVW_setup",
+	"buttonRow": "AgMsVW_buttonRow",
+	"phase": "AgMsVW_phase",
+	"importStatus": "AgMsVW_importStatus",
 	"collection": "AgMsVW_collection",
 	"counter": "AgMsVW_counter",
-	"progress": "AgMsVW_progress",
-	"setup": "AgMsVW_setup",
-	"resultBody": "AgMsVW_resultBody",
-	"settings": "AgMsVW_settings",
-	"filters": "AgMsVW_filters"
+	"failures": "AgMsVW_failures",
+	"authentication": "AgMsVW_authentication",
+	"section": "AgMsVW_section",
+	"jobStatus": "AgMsVW_jobStatus",
+	"connected": "AgMsVW_connected",
+	"hint": "AgMsVW_hint"
 };
 
 //#endregion
@@ -1350,6 +1355,20 @@ const { observeDom, patcher: { after }, onDispose, disposeAllNow } = shelter.plu
 const { React, ui: { openModal, CheckboxItem, renderSolidInReact, Button, ButtonSizes, ButtonColors, Header, HeaderTags, Divider }, solid: { createSignal, createRoot, onCleanup }, util: { getFiberOwner, getFiber, reactFiberWalker }, plugin: { store } } = shelter;
 const [onlyUntagged, setOnlyUntagged] = createSignal(false);
 const patchedPickers = new Set();
+const reportedErrors = new Set();
+function guardedAfter(method, prototype, callback) {
+	after(method, prototype, function(args, result) {
+		try {
+			return callback.call(this, args, result);
+		} catch (error) {
+			if (!reportedErrors.has(method)) {
+				reportedErrors.add(method);
+				console.error(`[Favorite GIF Search] ${method} hook failed; falling back to Discord's UI.`, error);
+			}
+			return result;
+		}
+	});
+}
 function exportTags() {
 	const json = createRoot((dispose) => {
 		try {
@@ -1461,6 +1480,22 @@ function FilterControls(props) {
 		return _el$;
 	})();
 }
+function filterFavoriteGifs(favorites, nativeMatches, query) {
+	return createRoot((dispose) => {
+		try {
+			return filterFavorites(favorites, nativeMatches, query, store, onlyUntagged(), store.aiMetadata);
+		} finally {
+			dispose();
+		}
+	});
+}
+function countVisibleFavorites(content) {
+	if (!Array.isArray(content?.props?.favorites)) return Array.isArray(content?.props?.data) ? content.props.data.length : 0;
+	const [favorites, categoryId] = [content.props.favorites, content.props.categoryId];
+	if (categoryId == null) return favorites.length;
+	const gifs = getFavoriteGifs();
+	return favorites.filter((gif) => gifs[gif.url]?.categoryIds?.includes(categoryId)).length;
+}
 function setupPicker(panel) {
 	if (!panel.isConnected) return;
 	const picker = getFiberOwner(panel);
@@ -1468,21 +1503,21 @@ function setupPicker(panel) {
 	const prototype = Object.getPrototypeOf(picker);
 	if (patchedPickers.has(prototype) || typeof prototype.renderContent !== "function" || typeof prototype.renderHeader !== "function") return;
 	patchedPickers.add(prototype);
-	after("renderContent", prototype, function(_, result) {
+	guardedAfter("renderContent", prototype, function(_, result) {
 		if (result?.props?.resultType !== "Favorites" || !Array.isArray(this.props.favorites)) return result;
-		const data = createRoot((dispose) => {
-			try {
-				return filterFavorites(this.props.favorites, result.props.data, this.props.query, store, onlyUntagged(), store.aiMetadata);
-			} finally {
-				dispose();
-			}
+		const query = this.props.query || "";
+		if (!query && !onlyUntagged()) return result;
+		if (Array.isArray(result.props.data)) return React.cloneElement(result, { data: filterFavoriteGifs(this.props.favorites, result.props.data, query) });
+		if (Array.isArray(result.props.favorites)) return React.cloneElement(result, {
+			favorites: filterFavoriteGifs(this.props.favorites, matchFavoriteUrls(this.props.favorites, query), query),
+			query: ""
 		});
-		return React.cloneElement(result, { data });
+		return result;
 	});
-	after("renderHeader", prototype, function(_, result) {
-		if (this.state.resultType !== "Favorites" || !React.isValidElement(result)) return result;
+	guardedAfter("renderHeader", prototype, function(_, result) {
+		if (this.state.resultType !== "Favorites" || !React.isValidElement(result) || !Array.isArray(this.props.favorites)) return result;
 		const controls = renderSolidInReact(FilterControls, {
-			visible: this.renderContent().props.data.length,
+			visible: countVisibleFavorites(this.renderContent()),
 			total: this.props.favorites.length
 		});
 		return React.createElement("div", { className: index_jsx_default.header }, result, controls);
@@ -1512,6 +1547,7 @@ function onUnload() {
 	cancelAutotag();
 	disposeAllNow();
 	patchedPickers.clear();
+	reportedErrors.clear();
 	refreshPicker();
 }
 function settings() {
