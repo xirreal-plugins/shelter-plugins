@@ -14,13 +14,28 @@ const {
 } = shelter;
 
 import { AddTagModal } from "./modal";
-import { filterFavorites } from "./filter";
+import { filterFavorites, matchFavoriteUrls } from "./filter";
 import { mergeTags, validateMetadata } from "./autotag";
 import { AutoTagSettings, cancelAutotag, getFavoriteGifs } from "./autotagSettings";
 import classes from "./index.jsx.scss";
 
 const [onlyUntagged, setOnlyUntagged] = createSignal(false);
 const patchedPickers = new Set();
+const reportedErrors = new Set();
+
+function guardedAfter(method, prototype, callback) {
+   after(method, prototype, function (args, result) {
+      try {
+         return callback.call(this, args, result);
+      } catch (error) {
+         if (!reportedErrors.has(method)) {
+            reportedErrors.add(method);
+            console.error(`[Favorite GIF Search] ${method} hook failed; falling back to Discord's UI.`, error);
+         }
+         return result;
+      }
+   });
+}
 
 function exportTags() {
    const json = createRoot((dispose) => {
@@ -122,6 +137,26 @@ function FilterControls(props) {
    );
 }
 
+function filterFavoriteGifs(favorites, nativeMatches, query) {
+   // Shelter storage reads subscribe to Solid; dispose them after each React render.
+   return createRoot((dispose) => {
+      try {
+         return filterFavorites(favorites, nativeMatches, query, store, onlyUntagged(), store.aiMetadata);
+      } finally {
+         dispose();
+      }
+   });
+}
+
+function countVisibleFavorites(content) {
+   if (!Array.isArray(content?.props?.favorites))
+      return Array.isArray(content?.props?.data) ? content.props.data.length : 0;
+   const [favorites, categoryId] = [content.props.favorites, content.props.categoryId];
+   if (categoryId == null) return favorites.length;
+   const gifs = getFavoriteGifs();
+   return favorites.filter((gif) => gifs[gif.url]?.categoryIds?.includes(categoryId)).length;
+}
+
 function setupPicker(panel) {
    if (!panel.isConnected) return;
    const picker = getFiberOwner(panel);
@@ -135,31 +170,37 @@ function setupPicker(panel) {
       return;
    patchedPickers.add(prototype);
 
-   after("renderContent", prototype, function (_, result) {
+   guardedAfter("renderContent", prototype, function (_, result) {
       if (result?.props?.resultType !== "Favorites" || !Array.isArray(this.props.favorites)) return result;
+      const query = this.props.query || "";
+      if (!query && !onlyUntagged()) return result;
 
-      // Shelter storage reads subscribe to Solid; dispose them after each React render.
-      const data = createRoot((dispose) => {
-         try {
-            return filterFavorites(
-               this.props.favorites,
-               result.props.data,
-               this.props.query,
-               store,
-               onlyUntagged(),
-               store.aiMetadata,
-            );
-         } finally {
-            dispose();
-         }
-      });
-      return React.cloneElement(result, { data });
+      if (Array.isArray(result.props.data)) {
+         return React.cloneElement(result, {
+            data: filterFavoriteGifs(this.props.favorites, result.props.data, query),
+         });
+      }
+
+      // Discord's categories view filters the favorites list internally, so it must not see the query.
+      if (Array.isArray(result.props.favorites)) {
+         return React.cloneElement(result, {
+            favorites: filterFavoriteGifs(this.props.favorites, matchFavoriteUrls(this.props.favorites, query), query),
+            query: "",
+         });
+      }
+
+      return result;
    });
 
-   after("renderHeader", prototype, function (_, result) {
-      if (this.state.resultType !== "Favorites" || !React.isValidElement(result)) return result;
+   guardedAfter("renderHeader", prototype, function (_, result) {
+      if (
+         this.state.resultType !== "Favorites" ||
+         !React.isValidElement(result) ||
+         !Array.isArray(this.props.favorites)
+      )
+         return result;
       const controls = renderSolidInReact(FilterControls, {
-         visible: this.renderContent().props.data.length,
+         visible: countVisibleFavorites(this.renderContent()),
          total: this.props.favorites.length,
       });
       return React.createElement("div", { className: classes.header }, result, controls);
@@ -196,6 +237,7 @@ export function onUnload() {
    cancelAutotag();
    disposeAllNow();
    patchedPickers.clear();
+   reportedErrors.clear();
    refreshPicker();
 }
 
